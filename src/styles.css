@@ -1,0 +1,83 @@
+:root {
+  --paper: #eceff3;
+  --ink: #12203a;
+  --muted: #55627a;
+  --line: #b9c3d1;
+  --panel: #12203a;
+  --panel-text: #eef2f7;
+  --principal: #5fb3a6;
+  --interest: #f0b429;
+  --danger: #b42318;
+  --sans: 'Familjen Grotesk', system-ui, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+.page { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
+
+.page__head h1 { margin: 0 0 0.5rem; font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.page__head p { margin: 0 0 2.5rem; max-width: 34rem; color: var(--muted); font-size: 1.1rem; }
+
+.calc { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+@media (min-width: 52rem) { .calc { grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; } }
+
+.calc__heading { margin: 0 0 1.5rem; font-size: 1.15rem; font-weight: 600; }
+.calc__heading--light { color: var(--panel-text); opacity: 0.8; margin-bottom: 0.5rem; }
+
+/* form */
+.field { margin-bottom: 1.75rem; }
+.field__label { display: block; margin-bottom: 0.25rem; font-weight: 500; }
+.field__control { display: flex; align-items: baseline; gap: 0.5rem; border-bottom: 2px solid var(--line); transition: border-color 0.15s; }
+.field__control:focus-within { border-color: var(--ink); }
+.field--invalid .field__control { border-color: var(--danger); }
+.field__control input { flex: 1; min-width: 0; padding: 0.35rem 0; border: 0; background: transparent; color: inherit; font: 500 1.75rem var(--serif); outline: none; }
+.field__affix { color: var(--muted); white-space: nowrap; }
+.field__note { margin: 0.4rem 0 0; min-height: 1.4em; color: var(--muted); font-size: 0.9rem; }
+.field--invalid .field__note { color: var(--danger); }
+
+.unit { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; align-self: center; }
+.unit__btn { padding: 0.3rem 0.8rem; border: 0; background: transparent; color: var(--muted); font: 500 0.9rem var(--sans); cursor: pointer; }
+.unit__btn + .unit__btn { border-left: 1px solid var(--line); }
+.unit__btn--on { background: var(--ink); color: var(--panel-text); }
+.unit__btn:focus-visible { outline: 2px solid var(--interest); outline-offset: -2px; }
+
+/* result */
+.calc__result { padding: 2rem 2rem 2.25rem; border-radius: 14px; background: var(--panel); color: var(--panel-text); }
+.emi { margin: 0 0 1.75rem; font: 400 clamp(2.6rem, 7vw, 3.6rem)/1 var(--serif); letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+
+.ledger { margin: 0 0 2rem; }
+.ledger div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid rgba(238, 242, 247, 0.18); }
+.ledger dt { opacity: 0.75; }
+.ledger dd { margin: 0; font-weight: 500; }
+
+.split__label { margin: 0 0 0.6rem; opacity: 0.75; }
+.split__bar { display: flex; height: 0.9rem; border-radius: 999px; overflow: hidden; background: rgba(238, 242, 247, 0.12); }
+.split__part { height: 100%; transition: width 0.3s ease; }
+.split__part--principal { background: var(--principal); }
+.split__part--interest { background: var(--interest); }
+.split__legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.75rem 0 0; font-size: 0.9rem; }
+.split__key::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 50%; }
+.split__key--principal::before { background: var(--principal); }
+.split__key--interest::before { background: var(--interest); }
+
+.pending { margin: 1rem 0 0; opacity: 0.85; }
+
+/* contact */
+.contact { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); }
+.contact p { margin: 0; }
+.contact__heading { font-size: 0.9rem; }
+.contact__name { color: var(--ink); font-weight: 600; font-size: 1.1rem; }
+.contact__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.4rem !important; }
+.contact a { color: var(--ink); text-underline-offset: 3px; }
+.contact a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
